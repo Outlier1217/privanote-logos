@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PrivaNote — Private Decentralized Notes</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🔏 PrivaNote</h1>
+      <p>Private note sharing via Logos Stack (Waku + Codex)</p>
+      <span id="status" class="status disconnected">⏳ Connecting to Waku...</span>
+    </header>
+
+    <main>
+      <!-- SEND SECTION -->
+      <section class="card">
+        <h2>📤 Upload & Share a Note</h2>
+        <textarea id="noteInput" placeholder="Write your private note here..."></textarea>
+        <button id="uploadBtn" disabled>Upload to Codex & Share CID via Waku</button>
+        <div id="uploadResult" class="result hidden"></div>
+      </section>
+
+      <!-- RECEIVE SECTION -->
+      <section class="card">
+        <h2>📥 Retrieve a Note by CID</h2>
+        <input id="cidInput" type="text" placeholder="Paste a CID here to fetch the note..." />
+        <button id="fetchBtn">Fetch Note from Codex</button>
+        <div id="fetchResult" class="result hidden"></div>
+      </section>
+
+      <!-- LIVE FEED -->
+      <section class="card">
+        <h2>📡 Live Waku Feed — Received CIDs</h2>
+        <p class="hint">CIDs shared by others on this topic will appear here in real-time.</p>
+        <div id="feed" class="feed"></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
